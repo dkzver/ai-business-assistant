@@ -1,0 +1,38 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #eef2f8;
+  background: #0b1220;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+.shell {
+  min-height: 100vh;
+  padding: 28px clamp(20px, 6vw, 88px);
+  background: radial-gradient(ellipse at 72% 18%, rgba(40, 93, 153, .22), transparent 38%), #0b1220;
+}
+.topbar { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; }
+.brand { display: inline-flex; gap: 12px; align-items: center; color: #f4f7fb; text-decoration: none; font-weight: 650; letter-spacing: -.02em; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #58b7e8; color: #082036; font-weight: 800; }
+.status { display: inline-flex; align-items: center; gap: 8px; color: #aab7c8; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #e3b45c; }
+.status--online .status-dot { background: #50d6a0; }
+.status--offline .status-dot { background: #e17c7c; }
+.hero { max-width: 1200px; margin: clamp(100px, 16vh, 170px) auto 0; }
+.eyebrow, .card-label { color: #68bfe9; font-size: 11px; font-weight: 700; letter-spacing: .18em; }
+h1 { margin: 22px 0; font-size: clamp(42px, 7vw, 76px); line-height: 1.04; letter-spacing: -.055em; }
+h1 span { color: #8fa3ba; }
+.intro { max-width: 600px; color: #a9b6c8; font-size: 17px; line-height: 1.7; }
+.launch-card { display: flex; justify-content: space-between; gap: 32px; align-items: center; max-width: 850px; margin-top: 64px; padding: 28px; border: 1px solid #253449; border-radius: 18px; background: rgba(17, 29, 46, .82); }
+.launch-card h2 { margin: 10px 0; font-size: 20px; }
+.launch-card p:not(.card-label) { max-width: 470px; margin-bottom: 0; color: #99a9bc; line-height: 1.6; }
+.module-list { display: flex; flex-wrap: wrap; gap: 8px; max-width: 230px; }
+.module-list span { padding: 8px 10px; border: 1px solid #31465e; border-radius: 8px; color: #c4d2e2; font-size: 12px; white-space: nowrap; }
+footer { max-width: 1200px; margin: 100px auto 0; color: #627187; font-size: 12px; }
+footer span { padding: 0 8px; }
+@media (max-width: 700px) {
+  .launch-card { align-items: flex-start; flex-direction: column; }
+  .module-list { max-width: none; }
+  .hero { margin-top: 100px; }
+}
