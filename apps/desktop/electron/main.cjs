@@ -21,7 +21,7 @@ function createWindow() {
   if (isDevelopment) {
     window.loadURL(process.env.DESKTOP_WEB_URL ?? "http://localhost:5173");
   } else {
-    window.loadFile(path.join(__dirname, "../../web/dist/index.html"));
+    window.loadFile(path.join(__dirname, "../web-dist/index.html"));
   }
 }
 
