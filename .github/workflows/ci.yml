@@ -17,11 +17,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-      - run: npm install
+      - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npm test
       - run: node --check apps/desktop/electron/main.cjs
       - run: node --check apps/desktop/electron/preload.cjs
+      - run: node --check apps/desktop/scripts/copy-web-build.cjs
       - run: npm run db:validate:sqlite
       - run: npm run db:validate:postgres
