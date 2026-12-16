@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "AI-powered operations toolkit for small service businesses",
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "npm run dev --workspace @ai-business-assistant/server",
@@ -12,10 +15,16 @@
     "build": "npm run build --workspace @ai-business-assistant/shared && npm run build --workspace @ai-business-assistant/web",
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:validate:sqlite": "prisma validate --schema prisma/sqlite/schema.prisma",
+    "db:validate:postgres": "prisma validate --schema prisma/postgresql/schema.prisma"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "prisma": "^6.2.1"
   },
-  "engines": { "node": ">=20.11.0", "npm": ">=10.2.0" }
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.2.0"
+  }
 }
