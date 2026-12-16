@@ -5,11 +5,11 @@
 - React + Vite web application shell.
 - Express API with health endpoint and basic security middleware.
 - Electron desktop shell with context isolation, sandboxing and disabled Node integration.
+- Desktop packaging script that copies the built Web app into the Electron application bundle.
 - Shared package for application constants.
 - Separate Prisma schema prototypes for SQLite and PostgreSQL.
 - Docker Compose PostgreSQL + API setup.
-- GitHub Actions CI workflow.
-- Basic API health test.
+- GitHub Actions CI for Web build, API tests, Electron syntax and both Prisma schema validations.
 
 ## Local development
 Requirements: Node.js 20.11+ and npm 10.2+.
@@ -29,11 +29,19 @@ Start Desktop after the Web dev server:
 npm run dev:desktop
 ```
 
-Run tests and build:
+Build the Web app and Windows Desktop installer:
+
+```bash
+npm run build:desktop
+```
+
+Run checks:
 
 ```bash
 npm test
 npm run build
+npm run db:validate:sqlite
+npm run db:validate:postgres
 ```
 
 Start PostgreSQL and API:
@@ -47,4 +55,5 @@ docker compose up --build
 - Electron preload intentionally exposes only platform/version metadata. Database and filesystem IPC methods require explicit validated contracts.
 - API currently exposes health and version endpoints only. Authentication, authorization, tenant scoping and persistence are not implemented.
 - Web UI is a foundation screen, not a finished product interface.
-- CI has been scaffolded; its GitHub Actions result must be checked after the branch is pushed/PR is opened.
+- Desktop packaging is configured but a Windows installer has not yet been built and installed on a Windows machine.
+- Docker Compose currently starts PostgreSQL and the API; the API does not yet persist business data.
