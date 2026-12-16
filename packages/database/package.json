@@ -1,0 +1,13 @@
+{
+  "name": "@ai-business-assistant/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:sqlite": "prisma generate --schema ../../prisma/sqlite/schema.prisma",
+    "generate:postgres": "prisma generate --schema ../../prisma/postgresql/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.2.1"
+  }
+}
