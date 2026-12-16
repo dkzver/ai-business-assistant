@@ -5,6 +5,7 @@
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "electron .",
+    "copy:web": "node scripts/copy-web-build.cjs",
     "build": "electron-builder"
   },
   "devDependencies": {
@@ -15,7 +16,7 @@
     "appId": "com.aibusinessassistant.desktop",
     "productName": "AI Business Assistant",
     "directories": { "output": "release" },
-    "files": ["electron/**/*"],
+    "files": ["electron/**/*", "web-dist/**/*"],
     "win": { "target": ["nsis"] }
   }
 }
