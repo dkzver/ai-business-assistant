@@ -1,80 +1,52 @@
 # AI Business Assistant
 
-AI Business Assistant — инструмент для малого сервисного бизнеса, объединяющий CRM, AI-помощника, расчёт стоимости услуг, коммерческие предложения, маркетинг и операционные напоминания.
+AI Business Assistant — инструмент для малого сервисного бизнеса: CRM, AI-помощник, расчёт стоимости услуг, коммерческие предложения, маркетинг и операционные напоминания.
 
-Первая демонстрационная отрасль — cleaning businesses в США. Архитектура должна позволять подключать другие сервисные направления: home services, landscaping, moving, repair и freelance.
+Первая демонстрационная отрасль — cleaning businesses в США. Архитектура рассчитана на расширение под home services, landscaping, moving, repair и freelance.
 
-## Формат продукта
+## Repository status
 
-- **Windows Desktop:** Electron + React, локальная SQLite.
-- **Self-hosted Web:** React + Node.js API, PostgreSQL, Docker.
-- **Developer Package:** исходный код, документация, шаблоны и инструкции развёртывания.
+**Current milestone: Phase 0 — Foundation.** The repository contains the initial monorepo, React/Vite web shell, Express API, Electron desktop shell, shared package, SQLite/PostgreSQL Prisma schema prototypes, Docker Compose and CI scaffold. Business modules are not implemented yet.
 
-## MVP (P0)
+## Quick start
 
-1. Dashboard — ключевые показатели и последние действия.
-2. CRM — клиенты, заявки, статусы, история взаимодействий, импорт/экспорт CSV.
-3. AI Assistant — подготовка ответов клиентам на основе профиля и базы знаний компании.
-4. Pricing Calculator — прозрачный расчёт себестоимости, цены, прибыли и маржи.
-5. Proposal Generator — коммерческие предложения и экспорт PDF.
-6. Business Profile / Knowledge Base — услуги, цены, территория, график, FAQ и правила компании.
-7. Backup & Restore — резервное копирование и восстановление данных.
+Requirements: Node.js 20.11+ and npm 10.2+.
 
-## Следующие модули
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
 
-- AI Marketing Studio: рекламные объявления, публикации, email и локальный SEO-контент.
-- Jobs & Schedule: заказы, исполнители, расписание и статусы.
-- Follow-up Automation: напоминания по заявкам, предложениям и отзывам.
-- Business Analytics: воронка, конверсия, выручка, расходы и прибыль.
-- Integrations: официальные внешние API и webhooks.
+- Web: http://localhost:5173
+- API health: http://localhost:3001/health
 
-## Технологический стек
+Start Electron after the web dev server:
 
-| Область | Технологии |
-|---|---|
-| Frontend | React, Vite |
-| Desktop | Electron |
-| Backend | Node.js, Express |
-| Data access | Prisma |
-| Desktop DB | SQLite |
-| Web DB | PostgreSQL |
-| Validation | Zod |
-| Charts | Recharts |
-| PDF | server-side PDF generation |
-| Tests | Vitest, Playwright |
-| Deployment | Docker; Render как один из вариантов |
+```bash
+npm run dev:desktop
+```
 
-## Ключевые принципы
+Run checks:
 
-- Название модели и endpoint AI-провайдера задаются пользователем, а не зашиваются в код.
-- AI не выдумывает тарифы, факты о компании и условия обслуживания.
-- Для расчётов используются детерминированные бизнес-правила; AI может объяснять результат, но не подменяет формулы.
-- Сервер проверяет принадлежность каждой бизнес-записи текущему пользователю/компании.
-- Секреты не попадают в браузер, логи, репозиторий и экспортируемые пакеты.
-- Автоматические сообщения включаются только через официальные интеграции с учётом согласия получателя и opt-out.
-- Для Desktop данные по умолчанию остаются локальными; отправка контекста AI-провайдеру явно настраивается.
+```bash
+npm test
+npm run build
+```
 
-## Документация
+Start PostgreSQL and API with Docker:
 
-- [Спецификация продукта](docs/PRODUCT_SPECIFICATION.md)
-- [Архитектура](docs/ARCHITECTURE.md)
-- [План разработки](docs/DEVELOPMENT_ROADMAP.md)
-- [План тестирования](docs/TESTING.md)
-- [План релиза](docs/RELEASE_PLAN.md)
+```bash
+docker compose up --build
+```
 
-## Статус
+## Documentation
+- [Product specification](docs/PRODUCT_SPECIFICATION.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
+- [Testing strategy](docs/TESTING.md)
+- [Release plan](docs/RELEASE_PLAN.md)
+- [Phase 0 foundation notes](docs/PHASE_0_FOUNDATION.md)
 
-Документация и планирование. Реализация приложения не входит в текущий этап.
-
-## Предварительная оценка
-
-Ориентир для одного разработчика: 7–10 недель на последовательную реализацию и проверку основных модулей. Это оценка для планирования, а не гарантированный срок.
-
-## Предварительная модель продаж
-
-Гипотезы для проверки спроса на Getly:
-- Starter — $19
-- Professional — $39
-- Developer Bundle — $69
-
-Цены, упаковка и состав лицензий должны быть проверены до публикации продукта.
+## Security status
+This is an early development scaffold. Authentication, tenant isolation, database repositories, encrypted secret storage and production hardening are not implemented. Do not use it with real customer data or production credentials.
