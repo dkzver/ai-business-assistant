@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  web-build:
+    name: Web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+
+  api-tests:
+    name: API tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
+  database-schema-validation:
+    name: Database schema validation
+    runs-on: ubuntu-latest
+    env:
+      SQLITE_DATABASE_URL: file:./dev.db
+      DATABASE_URL: postgresql://app:app@localhost:5432/ai_business_assistant?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm run db:validate:sqlite
+      - run: npm run db:validate:postgres
+
+  desktop-static-checks:
+    name: Desktop static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check apps/desktop/electron/main.cjs
+      - run: node --check apps/desktop/electron/preload.cjs
+      - run: node --check apps/desktop/scripts/copy-web-build.cjs
