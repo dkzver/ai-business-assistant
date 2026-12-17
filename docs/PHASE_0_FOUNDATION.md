@@ -57,3 +57,14 @@ docker compose up --build
 - Web UI is a foundation screen, not a finished product interface.
 - Desktop packaging is configured but a Windows installer has not yet been built and installed on a Windows machine.
 - Docker Compose currently starts PostgreSQL and the API; the API does not yet persist business data.
+
+## Free local validation
+
+Run dependency-free checks without GitHub Actions or installing packages:
+
+```bash
+node scripts/check-foundation.mjs
+```
+
+For full build, API tests and Prisma validation, see [Free local validation guide](docs/LOCAL_CHECKS.md).
+
