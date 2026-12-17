@@ -40,6 +40,16 @@ Start PostgreSQL and API with Docker:
 docker compose up --build
 ```
 
+## Free local validation
+
+Run dependency-free checks without GitHub Actions or installing packages:
+
+```bash
+node scripts/check-foundation.mjs
+```
+
+For full build, API tests and Prisma validation, see [Free local validation guide](docs/LOCAL_CHECKS.md).
+
 ## Documentation
 - [Product specification](docs/PRODUCT_SPECIFICATION.md)
 - [Architecture](docs/ARCHITECTURE.md)
